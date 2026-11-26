@@ -60,9 +60,9 @@ def frame(eyes="open", look=0, dy=0, squash=0, shadow=5, bg=True):
     rows = blob_rows(squash)
     ox = (W - BW) // 2
     oy = 25 - len(rows) + dy          # feet rest on row 24
-    # ground shadow
+    # ground shadow (shadow=0 leaves it out)
     cx = W // 2
-    for x in range(cx - shadow, cx + shadow + 1):
+    for x in range(cx - shadow, cx + shadow + 1) if shadow else ():
         if 0 <= x < W:
             px[26][x] = IDX["shadow"]
     if shadow > 2:
@@ -183,3 +183,5 @@ if __name__ == "__main__":
     write_png(f"{out}/stark-blob-avatar.png", frame(), s)
     write_png(f"{out}/stark-blob-transparent.png", frame(bg=False), s)
     write_png(f"{out}/stark-blob-happy.png", frame(eyes="happy"), s)
+    # GitHub organisation picture: no ground shadow, 1024 x 1024
+    write_png(f"{out}/stark-blob-github-avatar.png", frame(shadow=0), 32)

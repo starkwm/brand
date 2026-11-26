@@ -15,7 +15,11 @@ Each mascot has an animated GIF and still PNGs. All images are 512 × 512 pixels
 | sbar | [GIF](assets/sbar-avatar.gif) · [transparent](assets/sbar-transparent.gif) | [PNG](assets/sbar-avatar.png) · [transparent](assets/sbar-transparent.png) | [PNG](assets/sbar-happy.png) | Stretch and spring back |
 | sborders | [GIF](assets/sborders-avatar.gif) · [transparent](assets/sborders-transparent.gif) | [PNG](assets/sborders-avatar.png) · [transparent](assets/sborders-transparent.png) | [PNG](assets/sborders-happy.png) | Border focus flash |
 
-Every loop also blinks and glances left and right, and lasts about 5 seconds. The `-avatar` files have a dark background; the `-transparent` files do not. Use the still PNGs where GIFs do not animate, such as GitHub organisation avatars.
+### GitHub organisation picture
+
+[stark-blob-github-avatar.png](assets/stark-blob-github-avatar.png) is a 1024 × 1024 still of the Stark blob on the dark background, without the ground shadow, centred so it survives a circular crop.
+
+Every loop also blinks and glances left and right, and lasts about 5 seconds. The `-avatar` files have a dark background; the `-transparent` files do not. Use the still PNGs where GIFs do not animate.
 
 The shapes come from the Stark logo (`static/favicon.svg`) and the project avatars (`layouts/_partials/project-avatar-shape.html`) in [starkwm/website](https://github.com/starkwm/website).
 
