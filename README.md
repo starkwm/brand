@@ -1,6 +1,6 @@
 # brand
 
-Brand assets for Stark Software.
+Logos and brand assets for Stark Software.
 
 Pixel-art mascots and colour palette for Stark and its projects, for use as avatars and in other places.
 
