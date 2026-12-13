@@ -164,12 +164,14 @@ def write_gif(path, frames, s, transparent):
     out.append(0x3B)
     open(path, "wb").write(out)
 
-def write_png(path, px, s):
+def write_png(path, px, s, palette=None):
+    if palette is None:
+        palette = [PAL[k] for k in ORDER]
     raw = bytearray()
     for row in scale(px, s):
         raw.append(0)
         for c in row:
-            raw += bytes(PAL[ORDER[c]] + (255,)) if c is not None else b"\0\0\0\0"
+            raw += bytes(palette[c] + (255,)) if c is not None else b"\0\0\0\0"
     def chunk(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
     open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", len(px[0]) * s, len(px) * s, 8, 6, 0, 0, 0))
                            + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b""))
