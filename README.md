@@ -48,6 +48,10 @@ Each 1200 × 520 PNG pairs a project mascot with a pixel illustration of the too
 | [skbd](assets/skbd-banner.png) | <img src="assets/skbd-banner.png" width="400" alt="skbd with the Command, Shift and K keys"> |
 | [sbar](assets/sbar-banner.png) | <img src="assets/sbar-banner.png" width="400" alt="sbar showing system activity, Wi-Fi and battery level"> |
 | [sborders](assets/sborders-banner.png) | <img src="assets/sborders-banner.png" width="400" alt="sborders highlighting the focused window in lime"> |
+| [stark-blood](assets/stark-blood-banner.png) | <img src="assets/stark-blood-banner.png" width="400" alt="stark-blood with a red blob, dripping letters and a blood drop between two pulse lines"> |
+| [stark-configuration](assets/stark-configuration-banner.png) | <img src="assets/stark-configuration-banner.png" width="400" alt="stark-configuration with three adjustable sliders"> |
+| [stark-ipc](assets/stark-ipc-banner.png) | <img src="assets/stark-ipc-banner.png" width="400" alt="stark-ipc with two speech bubbles exchanging messages"> |
+| [stark-skylight](assets/stark-skylight-banner.png) | <img src="assets/stark-skylight-banner.png" width="400" alt="stark-skylight with three desktop Spaces with the middle one selected"> |
 
 Copy the banner into the project's `docs/` directory. This markup centres the swm banner above the README heading at half its native width.
 
@@ -69,7 +73,7 @@ python3 scripts/readme_banners.py assets
 
 - [scripts/stark_blob.py](scripts/stark_blob.py) draws the Stark blob from a hand-tuned pixel grid. It also holds the colour palette and the GIF and PNG encoders.
 - [scripts/project_mascots.py](scripts/project_mascots.py) rasterises each project avatar's SVG paths for every frame, then adds hand-drawn eyes, mouths, and holes. Pass project names after the output folder to render only those, for example `python3 scripts/project_mascots.py assets swm`.
-- [scripts/readme_banners.py](scripts/readme_banners.py) draws the mascots, lettering and illustrations on a 300 × 130 grid. It accepts the same project names, for example `python3 scripts/readme_banners.py assets skbd sbar`.
+- [scripts/readme_banners.py](scripts/readme_banners.py) draws the mascots, lettering and illustrations on a 300 × 130 grid. Pass any names from the banner table to render a subset, for example `python3 scripts/readme_banners.py assets skbd stark-blood`.
 
 Edit the grids, colours, or `SEQ` / `seq` frame sequences in the scripts and run them again to update the images.
 

@@ -3,10 +3,12 @@ import argparse
 from pathlib import Path
 
 from project_mascots import MASCOTS, U, prepare, render
-from stark_blob import IDX, ORDER, PAL, write_png
+from stark_blob import IDX, ORDER, PAL, frame, write_png
 
 COLOURS = {
     **PAL,
+    "rose": (255, 142, 150), "scarlet": (255, 66, 82),
+    "crimson": (207, 21, 55), "wine": (136, 14, 46),
     "night": (15, 15, 19), "black": (6, 6, 10),
     "paper": (255, 249, 231), "cream": (248, 234, 203), "edge": (174, 151, 132),
     "slate": (61, 63, 83), "steel": (112, 115, 148),
@@ -196,6 +198,141 @@ LETTERS = {
 #########
 #########
 """,
+    "L": """
+###......
+###......
+###......
+###......
+###......
+###......
+###......
+###......
+###......
+###......
+#########
+#########
+#########
+""",
+    "I": """
+#########
+#########
+#########
+...###...
+...###...
+...###...
+...###...
+...###...
+...###...
+...###...
+#########
+#########
+#########
+""",
+    "H": """
+###...###
+###...###
+###...###
+###...###
+###...###
+#########
+#########
+#########
+###...###
+###...###
+###...###
+###...###
+###...###
+""",
+    "F": """
+#########
+#########
+#########
+###......
+###......
+######...
+######...
+######...
+###......
+###......
+###......
+###......
+###......
+""",
+    "C": """
+.#######.
+#########
+#########
+###...###
+###......
+###......
+###......
+###......
+###......
+###...###
+#########
+#########
+.#######.
+""",
+    "P": """
+#######..
+########.
+#########
+###...###
+###...###
+###...###
+#########
+########.
+#######..
+###......
+###......
+###......
+###......
+""",
+    "U": """
+###...###
+###...###
+###...###
+###...###
+###...###
+###...###
+###...###
+###...###
+###...###
+###...###
+#########
+.#######.
+..#####..
+""",
+    "N": """
+###...###
+####..###
+#####.###
+#####.###
+#########
+#########
+###.#####
+###.#####
+###..####
+###...###
+###...###
+###...###
+###...###
+""",
+    "Y": """
+###...###
+###...###
+###...###
+###...###
+.###.###.
+.#######.
+..#####..
+...###...
+...###...
+...###...
+...###...
+...###...
+...###...
+""",
 }
 
 
@@ -214,11 +351,23 @@ def stamp(px, x, y, rows, colour, scale=1):
 
 
 def title(px, name):
-    # Keep the right-hand column the same width across the series.
+    if name.startswith("stark-"):
+        word(px, "stark", 2, 1.5, 21)
+        suffix = name.removeprefix("stark-")
+        sx, sy = {
+            "blood": (3, 2.5), "configuration": (1.15, 1.75),
+            "ipc": (4, 2.5), "skylight": (2, 2.5),
+        }[suffix]
+        word(px, suffix, sx, sy, 55)
+        return
+    sx, sy = {"swm": (4.5, 4), "stags": (3, 3.5), "sborders": (2, 3)}.get(name, (4, 4))
+    word(px, name, sx, sy, 48)
+
+
+def word(px, name, sx, sy, centre_y):
     glyphs = [LETTERS[letter].split() for letter in name.upper()]
     width = sum(len(rows[0]) + 2 for rows in glyphs) - 2
-    sx, sy = {"swm": (4.5, 4), "stags": (3, 3.5), "sborders": (2, 3)}.get(name, (4, 4))
-    x, y = 201 - round(width * sx / 2), 48 - round(6.5 * sy)
+    x, y = 201 - round(width * sx / 2), centre_y - round(6.5 * sy)
     for rows in glyphs:
         for j, row in enumerate(rows):
             top, bottom = round(j * sy), round((j + 1) * sy)
@@ -237,6 +386,13 @@ def sparkle(px, x, y, colour, size=1):
 
 
 def mascot(px, name):
+    if name.startswith("stark-"):
+        grid = frame(bg=False, shadow=0)
+        for row in grid[16:19]:
+            row[17:19] = [IDX["lime"]] * 2
+        draw_grid(px, grid, 4, (13, 17), (18, 17), "eye")
+        return
+
     prepare(name)
     m = MASCOTS[name]
     ox, oy = m["_offset"]
@@ -247,7 +403,13 @@ def mascot(px, name):
     for j in range(ry - 1, ry + 2):
         grid[j][rx - 1:rx + 1] = [grid[j][rx + 1]] * 2
 
-    scale = 3.5 if name == "sbar" else 4
+    ink = "lime" if name == "sborders" else "eye"
+    draw_grid(px, grid, 3.5 if name == "sbar" else 4, (lx, ly), (rx, ry), ink)
+
+
+def draw_grid(px, grid, scale, left_eye, right_eye, ink):
+    lx, ly = left_eye
+    rx, ry = right_eye
 
     def left(i):
         return 56 + round((i - 16) * scale)
@@ -255,13 +417,12 @@ def mascot(px, name):
     def top(j):
         return 64 + round((j - 16) * scale)
 
-    box(px, 25, 108 if name != "sbar" else 93, 62, 7, "black", 3)
+    box(px, 25, 93 if scale == 3.5 else 108, 62, 7, "black", 3)
     for j, row in enumerate(grid):
         for i, index in enumerate(row):
             if index is not None and index != IDX["shadow"]:
                 box(px, left(i), top(j), left(i + 1) - left(i), top(j + 1) - top(j), ORDER[index])
 
-    ink = "lime" if name == "sborders" else "eye"
     stamp(px, left(rx) - 4, top(ry) - 2, ".###. ##### #...#", ink, 2)
     box(px, left(lx) - 2, top(ly) - 2, 2, 2, "shine")
 
@@ -318,10 +479,12 @@ def tagging(px):
     cursor(px, 215, 96)
 
 
+COMMAND = ".##...##. #..#.#..# #..#.#..# .#######. ...#.#... .#######. #..#.#..# #..#.#..# .##...##."
+SHIFT = "....#.... ...###... ..#####.. .#######. ######### ..#####.. ..#####.. ..#####.. ..#####.."
+
+
 def shortcuts(px):
-    keys = [".##...##. #..#.#..# #..#.#..# .#######. ...#.#... .#######. #..#.#..# #..#.#..# .##...##.",
-            "....#.... ...###... ..#####.. .#######. ######### ..#####.. ..#####.. ..#####.. ..#####..",
-            "##...### ##..###. ##.###.. #####... ####.... #####... ##.###.. ##..###. ##...###"]
+    keys = [COMMAND, SHIFT, "##...### ##..###. ##.###.. #####... ####.... #####... ##.###.. ##..###. ##...###"]
     for i, key in enumerate(keys):
         x, y = 124 + 60 * i, 82 if i != 2 else 86
         box(px, x, y, 34, 114 - y, "dark" if i == 2 else "purple", 4)
@@ -358,7 +521,74 @@ def borders(px):
     cursor(px, 224, 98)
 
 
-SCENES = {"swm": tiling, "stags": tagging, "skbd": shortcuts, "sbar": status, "sborders": borders}
+def blood(px):
+    # Tint the blob and BLOOD lettering, keeping STARK in cream.
+    tint = {"hi": "rose", "lime": "scarlet", "mid": "crimson", "dark": "wine"}
+    for row in px:
+        row[:112] = [tint.get(c, c) for c in row[:112]]
+    lettering = {"paper": "scarlet", "cream": "crimson", "edge": "wine"}
+    for row in px[39:77]:
+        row[120:] = [lettering.get(c, c) for c in row[120:]]
+
+    for x, length in ((128, 11), (140, 5), (173, 7), (231, 12), (264, 6)):
+        box(px, x, 71, 4, length, "crimson", 1)
+        box(px, x - 1, 70 + length, 6, 6, "wine", 2)
+        box(px, x, 70 + length, 4, 4, "crimson", 1)
+
+    # A pulse on either side of a glossy drop.
+    for x in (122, 222):
+        box(px, x, 103, 17, 3, "scarlet")
+        for i, y in enumerate((101, 98, 95, 92, 95, 98, 101, 104, 107, 110, 107, 104)):
+            box(px, x + 16 + 2 * i, y, 3, 5, "scarlet")
+        box(px, x + 40, 103, 18, 3, "scarlet")
+    for i, radius in enumerate((1, 1, 2, 3, 4, 5, 6, 7, 7, 7, 6, 5, 3)):
+        y = 81 + 3 * i
+        box(px, 201 - 2 * radius, y, 4 * radius, 3, "wine")
+        box(px, 201 - 2 * radius, y, 4 * radius - 2, 3, "crimson" if i >= 10 else "scarlet")
+    stamp(px, 190, 96, "..# .#. #.. #..", "paper", 3)
+
+
+def configuration(px):
+    for i, (offset, colour) in enumerate(((32, "violet"), (97, "lime"), (62, "gold"))):
+        y = 84 + 13 * i
+        box(px, 130, y, 142, 4, "slate", 1)
+        box(px, 130, y, offset, 4, colour, 1)
+        box(px, 124 + offset, y - 4, 12, 12, colour, 2)
+        box(px, 128 + offset, y, 4, 4, "night")
+    cursor(px, 231, 100)
+
+
+def messaging(px):
+    for x, colour, tail in ((124, "violet", 131), (236, "lime", 259)):
+        box(px, x, 83, 42, 25, colour, 4)
+        stamp(px, tail, 108, "### ##. #..", colour, 3)
+        for i in range(3):
+            box(px, x + 10 + 9 * i, 93, 5, 5, "night")
+    for i in range(6):
+        box(px, 175 + 7 * i, 89, 4, 3, "gold")
+        box(px, 188 + 7 * i, 102, 4, 3, "gold")
+    stamp(px, 218, 85, "#.. ##. .## ##. #..", "gold", 2)
+    stamp(px, 172, 98, "..# .## ##. .## ..#", "gold", 2)
+
+
+def spaces(px):
+    for i in range(3):
+        x = 121 + 55 * i
+        box(px, x, 82, 50, 31, "lime" if i == 1 else "steel", 3)
+        box(px, x + 2, 84, 46, 27, "slate", 2)
+    window(px, 127, 88, 27, 17, "violet", "purple")
+    window(px, 139, 93, 26, 15, "lilac", "purple")
+    window(px, 182, 88, 38, 19, "lime", "dark")
+    window(px, 237, 88, 18, 19, "gold", "honey")
+    window(px, 257, 88, 18, 19, "violet", "purple")
+    cursor(px, 211, 99)
+
+
+SCENES = {
+    "swm": tiling, "stags": tagging, "skbd": shortcuts, "sbar": status, "sborders": borders,
+    "stark-blood": blood, "stark-configuration": configuration,
+    "stark-ipc": messaging, "stark-skylight": spaces,
+}
 
 
 def banner(name):
