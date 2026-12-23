@@ -351,9 +351,9 @@ def stamp(px, x, y, rows, colour, scale=1):
 
 
 def title(px, name):
-    if name.startswith("stark-"):
-        word(px, "stark", 2, 1.5, 21)
-        suffix = name.removeprefix("stark-")
+    if "-" in name:
+        project, suffix = name.split("-", 1)
+        word(px, project, 2, 1.5, 21)
         sx, sy = {
             "blood": (3, 2.5), "configuration": (1.15, 1.75),
             "ipc": (4, 2.5), "skylight": (2, 2.5),
@@ -483,16 +483,16 @@ COMMAND = ".##...##. #..#.#..# #..#.#..# .#######. ...#.#... .#######. #..#.#..#
 SHIFT = "....#.... ...###... ..#####.. .#######. ######### ..#####.. ..#####.. ..#####.. ..#####.."
 
 
-def shortcuts(px):
+def shortcuts(px, offset=0):
     keys = [COMMAND, SHIFT, "##...### ##..###. ##.###.. #####... ####.... #####... ##.###.. ##..###. ##...###"]
     for i, key in enumerate(keys):
-        x, y = 124 + 60 * i, 82 if i != 2 else 86
-        box(px, x, y, 34, 114 - y, "dark" if i == 2 else "purple", 4)
+        x, y = 124 + 60 * i, offset + (82 if i != 2 else 86)
+        box(px, x, y, 34, 114 + offset - y, "dark" if i == 2 else "purple", 4)
         box(px, x, y, 34, 26, "hi" if i == 2 else "lilac", 4)
         box(px, x, y + 2, 34, 24, "lime" if i == 2 else "violet", 4)
         stamp(px, x + 8, y + 4, key, "night", 2)
         if i < 2:
-            stamp(px, x + 42, 91, ".#. ### .#.", "gold", 3)
+            stamp(px, x + 42, 91 + offset, ".#. ### .#.", "gold", 3)
 
 
 def status(px):
@@ -521,11 +521,11 @@ def borders(px):
     cursor(px, 224, 98)
 
 
-def blood(px):
-    # Tint the blob and BLOOD lettering, keeping STARK in cream.
+def blood_theme(px):
+    # Replace lime accents on the mascot and any keys, then tint BLOOD.
     tint = {"hi": "rose", "lime": "scarlet", "mid": "crimson", "dark": "wine"}
     for row in px:
-        row[:112] = [tint.get(c, c) for c in row[:112]]
+        row[:] = [tint.get(c, c) for c in row]
     lettering = {"paper": "scarlet", "cream": "crimson", "edge": "wine"}
     for row in px[39:77]:
         row[120:] = [lettering.get(c, c) for c in row[120:]]
@@ -535,6 +535,14 @@ def blood(px):
         box(px, x - 1, 70 + length, 6, 6, "wine", 2)
         box(px, x, 70 + length, 4, 4, "crimson", 1)
 
+
+def keyboard_blood(px):
+    shortcuts(px, offset=9)
+    blood_theme(px)
+
+
+def blood(px):
+    blood_theme(px)
     # A pulse on either side of a glossy drop.
     for x in (122, 222):
         box(px, x, 103, 17, 3, "scarlet")
@@ -586,14 +594,14 @@ def spaces(px):
 
 SCENES = {
     "swm": tiling, "stags": tagging, "skbd": shortcuts, "sbar": status, "sborders": borders,
-    "stark-blood": blood, "stark-configuration": configuration,
+    "skbd-blood": keyboard_blood, "stark-blood": blood, "stark-configuration": configuration,
     "stark-ipc": messaging, "stark-skylight": spaces,
 }
 
 
 def banner(name):
     px = [["night"] * 300 for _ in range(130)]
-    mascot(px, name)
+    mascot(px, "skbd" if name == "skbd-blood" else name)
     title(px, name)
     SCENES[name](px)
     return px

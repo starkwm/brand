@@ -48,6 +48,7 @@ Each 1200 × 520 PNG pairs a project mascot with a pixel illustration of the too
 | [skbd](assets/skbd-banner.png) | <img src="assets/skbd-banner.png" width="400" alt="skbd with the Command, Shift and K keys"> |
 | [sbar](assets/sbar-banner.png) | <img src="assets/sbar-banner.png" width="400" alt="sbar showing system activity, Wi-Fi and battery level"> |
 | [sborders](assets/sborders-banner.png) | <img src="assets/sborders-banner.png" width="400" alt="sborders highlighting the focused window in lime"> |
+| [skbd-blood](assets/skbd-blood-banner.png) | <img src="assets/skbd-blood-banner.png" width="400" alt="skbd-blood with a red keyboard mascot, dripping letters and the Command, Shift and K keys"> |
 | [stark-blood](assets/stark-blood-banner.png) | <img src="assets/stark-blood-banner.png" width="400" alt="stark-blood with a red blob, dripping letters and a blood drop between two pulse lines"> |
 | [stark-configuration](assets/stark-configuration-banner.png) | <img src="assets/stark-configuration-banner.png" width="400" alt="stark-configuration with three adjustable sliders"> |
 | [stark-ipc](assets/stark-ipc-banner.png) | <img src="assets/stark-ipc-banner.png" width="400" alt="stark-ipc with two speech bubbles exchanging messages"> |
