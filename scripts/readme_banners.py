@@ -386,7 +386,7 @@ def sparkle(px, x, y, colour, size=1):
 
 
 def mascot(px, name):
-    if name.startswith("stark-"):
+    if name == "stark":
         grid = frame(bg=False, shadow=0)
         for row in grid[16:19]:
             row[17:19] = [IDX["lime"]] * 2
@@ -461,13 +461,13 @@ def cursor(px, x, y):
     stamp(px, x, y, rows, "paper", 2)
 
 
-def tagging(px):
+def tagging(px, offset=0):
     digits = [".##.. ###.. .##.. .##.. .##.. .##.. #####",
               "####. ##### ...## .###. ##... ##### #####",
               "####. ##### ...## .###. ...## ##### ####."]
     for i, digit in enumerate(digits):
         x = 126 + i * 55
-        y = 81 if i == 1 else 85
+        y = offset + (81 if i == 1 else 85)
         tint, rim = ("lime", "dark") if i == 1 else ("violet", "purple")
         for j in range(23):
             inset = abs(11 - j)
@@ -476,7 +476,7 @@ def tagging(px):
             box(px, x + inset, y + j - 3, width, 1, tint)
         box(px, x + 8, y + 5, 6, 6, "night", 1)
         stamp(px, x + 20, y + 1, digit, "night", 2)
-    cursor(px, 215, 96)
+    cursor(px, 215, 96 + offset // 2)
 
 
 COMMAND = ".##...##. #..#.#..# #..#.#..# .#######. ...#.#... .#######. #..#.#..# #..#.#..# .##...##."
@@ -522,7 +522,7 @@ def borders(px):
 
 
 def blood_theme(px):
-    # Replace lime accents on the mascot and any keys, then tint BLOOD.
+    # Replace lime accents on the mascot and illustration, then tint BLOOD.
     tint = {"hi": "rose", "lime": "scarlet", "mid": "crimson", "dark": "wine"}
     for row in px:
         row[:] = [tint.get(c, c) for c in row]
@@ -534,6 +534,11 @@ def blood_theme(px):
         box(px, x, 71, 4, length, "crimson", 1)
         box(px, x - 1, 70 + length, 6, 6, "wine", 2)
         box(px, x, 70 + length, 4, 4, "crimson", 1)
+
+
+def tags_blood(px):
+    tagging(px, offset=7)
+    blood_theme(px)
 
 
 def keyboard_blood(px):
@@ -594,14 +599,15 @@ def spaces(px):
 
 SCENES = {
     "swm": tiling, "stags": tagging, "skbd": shortcuts, "sbar": status, "sborders": borders,
-    "skbd-blood": keyboard_blood, "stark-blood": blood, "stark-configuration": configuration,
+    "stags-blood": tags_blood, "skbd-blood": keyboard_blood, "stark-blood": blood,
+    "stark-configuration": configuration,
     "stark-ipc": messaging, "stark-skylight": spaces,
 }
 
 
 def banner(name):
     px = [["night"] * 300 for _ in range(130)]
-    mascot(px, "skbd" if name == "skbd-blood" else name)
+    mascot(px, name.split("-", 1)[0])
     title(px, name)
     SCENES[name](px)
     return px
