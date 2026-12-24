@@ -495,18 +495,19 @@ def shortcuts(px, offset=0):
             stamp(px, x + 42, 91 + offset, ".#. ### .#.", "gold", 3)
 
 
-def status(px):
-    box(px, 117, 86, 168, 25, "slate", 5)
-    box(px, 121, 90, 26, 17, "lime", 3)
-    stamp(px, 129, 93, "#.... .#... ..#.. .#... #..##", "night", 2)
+def status(px, offset=0):
+    y = 86 + offset
+    box(px, 117, y, 168, 25, "slate", 5)
+    box(px, 121, y + 4, 26, 17, "lime", 3)
+    stamp(px, 129, y + 7, "#.... .#... ..#.. .#... #..##", "night", 2)
     for i, height in enumerate([4, 8, 6, 12, 9, 15, 11, 6, 10, 4]):
-        box(px, 155 + 4 * i, 106 - height, 2, height, "violet")
-    stamp(px, 206, 91, "...#####... .#########. ##.......## ....###.... ..#######.. ..#.....#.. .....#..... ....###.... .....#.....", "paper", 2)
-    box(px, 236, 92, 25, 13, "paper", 1)
-    box(px, 238, 94, 21, 9, "slate")
-    box(px, 262, 96, 2, 5, "paper")
-    box(px, 239, 95, 16, 7, "lime")
-    box(px, 271, 95, 7, 7, "gold", 2)
+        box(px, 155 + 4 * i, y + 20 - height, 2, height, "violet")
+    stamp(px, 206, y + 5, "...#####... .#########. ##.......## ....###.... ..#######.. ..#.....#.. .....#..... ....###.... .....#.....", "paper", 2)
+    box(px, 236, y + 6, 25, 13, "paper", 1)
+    box(px, 238, y + 8, 21, 9, "slate")
+    box(px, 262, y + 10, 2, 5, "paper")
+    box(px, 239, y + 9, 16, 7, "lime")
+    box(px, 271, y + 9, 7, 7, "gold", 2)
 
 
 def borders(px):
@@ -543,6 +544,11 @@ def tags_blood(px):
 
 def keyboard_blood(px):
     shortcuts(px, offset=9)
+    blood_theme(px)
+
+
+def status_blood(px):
+    status(px, offset=7)
     blood_theme(px)
 
 
@@ -599,8 +605,8 @@ def spaces(px):
 
 SCENES = {
     "swm": tiling, "stags": tagging, "skbd": shortcuts, "sbar": status, "sborders": borders,
-    "stags-blood": tags_blood, "skbd-blood": keyboard_blood, "stark-blood": blood,
-    "stark-configuration": configuration,
+    "stags-blood": tags_blood, "skbd-blood": keyboard_blood, "sbar-blood": status_blood,
+    "stark-blood": blood, "stark-configuration": configuration,
     "stark-ipc": messaging, "stark-skylight": spaces,
 }
 
