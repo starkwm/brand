@@ -69,6 +69,7 @@ The Blood project banners are the same size, with red mascots and dripping lette
 | [stags-blood](assets/stags-blood-banner.png) | <img src="assets/stags-blood-banner.png" width="400" alt="stags-blood with a red tag mascot, dripping letters and the second of three tags selected"> |
 | [skbd-blood](assets/skbd-blood-banner.png) | <img src="assets/skbd-blood-banner.png" width="400" alt="skbd-blood with a red keyboard mascot, dripping letters and the Command, Shift and K keys"> |
 | [sbar-blood](assets/sbar-blood-banner.png) | <img src="assets/sbar-blood-banner.png" width="400" alt="sbar-blood with a red bar mascot, dripping letters and a status bar showing system activity, Wi-Fi and battery level"> |
+| [sborders-blood](assets/sborders-blood-banner.png) | <img src="assets/sborders-blood-banner.png" width="400" alt="sborders-blood with a red frame mascot, dripping letters and the focused window outlined in red"> |
 | [stark-blood](assets/stark-blood-banner.png) | <img src="assets/stark-blood-banner.png" width="400" alt="stark-blood with a red blob, dripping letters and a blood drop between two pulse lines"> |
 
 ## Regenerating

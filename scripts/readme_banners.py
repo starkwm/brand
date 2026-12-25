@@ -510,16 +510,19 @@ def status(px, offset=0):
     box(px, 271, y + 9, 7, 7, "gold", 2)
 
 
-def borders(px):
+def borders(px, compact=False):
+    # Leave room for the second line of lettering on the Blood banner.
+    y, height = (89, 34) if compact else (75, 40)
+    side_y, side_height = (94, 24) if compact else (81, 28)
     for x in (123, 226):
-        window(px, x, 81, 53, 28, "slate", "steel")
+        window(px, x, side_y, 53, side_height, "slate", "steel")
         for j, length in enumerate((26, 16, 21)):
-            box(px, x + 10, 91 + 5 * j, length, 2, "steel")
-    box(px, 169, 75, 64, 40, "lime", 4)
-    box(px, 172, 78, 58, 34, "night", 2)
-    window(px, 174, 80, 54, 30, "slate", "violet")
-    stamp(px, 181, 91, "#.... .#... ..#.. .#... #..##", "hi", 2)
-    cursor(px, 224, 98)
+            box(px, x + 10, side_y + side_height // 2 - 4 + 5 * j, length, 2, "steel")
+    box(px, 169, y, 64, height, "lime", 4)
+    box(px, 172, y + 3, 58, height - 6, "night", 2)
+    window(px, 174, y + 5, 54, height - 10, "slate", "violet")
+    stamp(px, 181, 103 if compact else 91, "#.... .#... ..#.. .#... #..##", "hi", 2)
+    cursor(px, 224, 99 if compact else 98)
 
 
 def blood_theme(px):
@@ -549,6 +552,11 @@ def keyboard_blood(px):
 
 def status_blood(px):
     status(px, offset=7)
+    blood_theme(px)
+
+
+def borders_blood(px):
+    borders(px, compact=True)
     blood_theme(px)
 
 
@@ -606,7 +614,8 @@ def spaces(px):
 SCENES = {
     "swm": tiling, "stags": tagging, "skbd": shortcuts, "sbar": status, "sborders": borders,
     "stags-blood": tags_blood, "skbd-blood": keyboard_blood, "sbar-blood": status_blood,
-    "stark-blood": blood, "stark-configuration": configuration,
+    "sborders-blood": borders_blood, "stark-blood": blood,
+    "stark-configuration": configuration,
     "stark-ipc": messaging, "stark-skylight": spaces,
 }
 
